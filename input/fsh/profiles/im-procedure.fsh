@@ -15,10 +15,12 @@ referred as the 'Performed Procedure Step' (PPS). This profile is used to captur
 
 * code 1..1
 * code from ProcedureEuImagingTypeAllowed (required)
+* code.coding 1..*
+* code.coding ^slicing.description = "At least one coding from the SNOMED CT or LOINC procedure type ValueSet is required; additional codings are allowed."
 * code.coding ^slicing.discriminator.type = #value
 * code.coding ^slicing.discriminator.path = "system"
 * code.coding ^slicing.rules = #open
-* code.coding contains snomed 0..1 and loinc 0..1
+* code.coding contains snomed 0..* and loinc 0..*
 * code.coding[snomed].system = $sct (exactly)
 * code.coding[snomed].code from ProcedureEuImagingTypeSnomed (preferred)
 * code.coding[loinc].system = $loinc (exactly)
