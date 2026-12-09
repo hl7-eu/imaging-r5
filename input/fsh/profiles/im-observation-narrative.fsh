@@ -1,7 +1,7 @@
 Profile: ObservationNarrativeReport
 Parent: $EuObservation
 Title: "Observation: Narrative Report"
-Description: "Unstructured narrative text in an imaging report."
+Description: "Source narrative content of an imaging report."
 
 * insert SetFmmAndStatusRule( 1, draft )
 
@@ -23,18 +23,13 @@ Description: "Unstructured narrative text in an imaging report."
 * value[x] ^definition = "This element represents unstructured narrative text in an imaging report, 
 as it was entered by the reporting clinician or an automated system."
 * value[x] only string or Attachment
-// //R4* value[x] only string
-// //R4* valueString.extension contains $rendering-xhtml-url named renderingXhtml 0..1 and 
-// //R4  $rendering-markdown-url named renderingMarkdown 0..1 and 
-// //R4  $CrossVersion-Observation.value named valueAttachment 0..1
-
 //R4* value[x] only string
 //R4* value[x] ^short = "Unstructured narrative imaging report as string"
 * value[x].extension contains $rendering-xhtml-url named renderingXhtml 0..1  and
   $rendering-markdown-url named renderingMarkdown 0..1
-//R4  and $CrossVersion-Observation.value named valueAttachment 0..1
-//R4* value[x].extension[valueAttachment] ^short = "Narrative report as an Attachment, conveyed via the R5 cross-version extension"
-//R4* value[x].extension[valueAttachment].value[x] 1..1
-//R4* value[x].extension[valueAttachment].value[x] only Attachment
+//R4* extension contains $CrossVersion-Observation.value named valueAttachment 0..1
+//R4* extension[valueAttachment] ^short = "Narrative report as an Attachment, conveyed via the R5 cross-version extension"
+//R4* extension[valueAttachment].value[x] 1..1
+//R4* extension[valueAttachment].value[x] only Attachment
 //R4* value[x].extension[renderingXhtml] ^short = "XHTML rendering of the narrative value"
 //R4* value[x].extension[renderingMarkdown] ^short = "Markdown rendering of the narrative value"

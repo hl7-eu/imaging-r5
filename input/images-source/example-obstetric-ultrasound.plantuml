@@ -1,0 +1,45 @@
+@startuml
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
+
+    skinparam nodesep 60
+    skinparam ranksep 80
+    hide empty members
+    hide circle
+
+    package "Patient and order" {
+        class Patient <<Patient>> [[./Patient-ObstetricUsPatient.html]]
+        class Order <<ServiceRequest>> [[./ServiceRequest-ObstetricUsOrder.html]] {
+            identifier: accession number
+
+            reason.concept: pregnancy
+            supportingInfo[pregnancy].concept: pregnant
+
+        }
+    }
+
+    package "Shared actors" {
+        class Radiologist <<PractitionerRole>> [[./PractitionerRole-PractitionerRoleStructuredReportAuthor.html]]
+    }
+
+    package "Acquisition and results" {
+        class ImagingStudy <<ImagingStudy>> [[./ImagingStudy-ObstetricUsImagingStudy.html]]
+        class GestationalAge <<Observation>> [[./Observation-ObstetricUsGestationalAge.html]] {
+            value: 20 weeks
+        }
+        class BiometrySelection <<ImagingSelection>> [[./ImagingSelection-ObstetricUsBiometrySelection.html]]
+    }
+
+    Order --> Patient: subject
+    Order --> Radiologist: requester
+
+    ImagingStudy --> Patient: subject
+    ImagingStudy --> Order: basedOn (accession number)
+
+    GestationalAge --> Patient: subject
+
+    BiometrySelection --> Patient: subject
+
+    BiometrySelection --> ImagingStudy: derivedFrom[study]
+
+@enduml

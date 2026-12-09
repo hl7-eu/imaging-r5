@@ -2,7 +2,7 @@ Profile: ObservationFindingEuImaging
 Parent: $EuObservation
 Title: "Observation: Imaging Finding"
 Description: """
-Finding during imaging procedure.
+Observation carrying a finding from an imaging procedure that may be referenced from a DiagnosticReport.
 
 When the accession number is known, it SHALL be included as the identifier on the reference to the imaging order. The accession number is optional when it is not available on the referenced order.
 """

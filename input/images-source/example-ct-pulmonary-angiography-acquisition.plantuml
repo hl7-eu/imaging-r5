@@ -1,0 +1,50 @@
+@startuml
+
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
+    skinparam nodesep 90
+    skinparam ranksep 90
+    hide empty members
+    hide circle
+
+    package "Report" {
+        class DiagnosticReport <<DiagnosticReport>> [[./DiagnosticReport-CtWorkflowDiagnosticReport.html]]
+        class Composition <<Composition>> [[./Composition-CtWorkflowComposition.html]]
+    }
+
+    class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+
+    package "Acquisition" {
+        class Scanner <<Device>> [[./Device-CtWorkflowScanner.html]]
+        class Procedure <<Procedure>> [[./Procedure-CtWorkflowProcedure.html]]
+        class ImagingStudy <<ImagingStudy>> [[./ImagingStudy-CtWorkflowImagingStudy.html]]
+        class PriorStudy <<ImagingStudy>> [[./ImagingStudy-CtWorkflowPriorImagingStudy.html]]
+        class ContrastReaction <<AdverseEvent>> [[./AdverseEvent-CtWorkflowContrastReaction.html]]
+        class DoseSr <<ImagingSelection>> [[./ImagingSelection-CtWorkflowDoseSrSelection.html]]
+        class RadiationDose <<Observation>> [[./Observation-CtWorkflowRadiationDose.html]]
+    }
+
+    note "All resources have Patient as subject." as SubjectNote
+    SubjectNote .. Patient
+
+
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticReport]
+    DiagnosticReport -down-> ImagingStudy: study
+
+    DiagnosticReport -down-> PriorStudy: extension[comparison]
+    DiagnosticReport -down-> Procedure: extension[procedure]
+    DiagnosticReport -down-> ContrastReaction: extension[procedure]
+    DiagnosticReport -down-> RadiationDose: extension[procedure]
+    Composition -down-> ImagingStudy: section[imagingstudy]
+    Composition -down-> Procedure: section[procedure]
+    Composition -down-> PriorStudy: section[comparison]
+    Procedure --> Scanner: performer
+    ImagingStudy --> Scanner: series.performer
+    ContrastReaction --> Procedure: suspectEntity
+
+    DoseSr --> ImagingStudy: derivedFrom[study]
+
+    RadiationDose --> Procedure: partOf
+    RadiationDose --> Scanner: device
+    RadiationDose --> ImagingStudy: derivedFrom
+@enduml

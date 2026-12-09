@@ -3,7 +3,7 @@
 Profile: ImagingSelectionKeyImageEuImaging
 Parent: ImagingSelectionEuImaging
 Title: "ImagingSelection: Key Image"
-Description: "Represents a key image by identifying DICOM selection data (study, series and instance). Use this profile when the key image is a reference to DICOM content rather than image content represented in a `DocumentReference`."
+Description: "Represents a key image by identifying DICOM selection data (study, series and instance), with optional title, description and performer information. Use this profile when the key image is a reference to DICOM content rather than image content represented in a `DocumentReference`."
 * insert SetFmmAndStatusRule( 1, draft )
 
 * extension contains 
@@ -24,7 +24,7 @@ Description: "Represents a key image by identifying DICOM selection data (study,
 //R4Profile: ImagingSelectionKeyImageEuImaging
 //R4Parent: ImagingSelectionEuImaging
 //R4Title: "Key images represented as an ImagingSelection for R4"
-//R4Description: "Represents a key image by identifying DICOM selection data (study, series and instance) for R4. Use this profile when the key image is a reference to DICOM content rather than image content represented in a `Media` resource."
+//R4Description: "Represents a key image by identifying DICOM selection data (study, series and instance) for R4, with optional title and description. Use this profile when the key image is a reference to DICOM content rather than image content represented in a `Media` resource."
 //R4* insert SetFmmAndStatusRule( 1, draft )
 //R4
 //R4* extension contains 

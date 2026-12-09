@@ -1,7 +1,7 @@
 Profile: CompositionEuImaging
 Parent: $EuComposition
 Title: "Composition: Imaging Report"
-Description: "Clinical document used to represent a Imaging Report for the scope of the HL7 Europe project."
+Description: "Imaging report Composition organizing narrative sections and linking to structured content."
 * . ^short = "Imaging Report composition"
 * . ^definition = """
 Imaging Report composition.\n
@@ -254,15 +254,15 @@ The `text` field of each section SHALL contain a textual representation of all l
 
 Extension: DeviceAttesterExt
 Title: "Extension: Device Attester"
-Description: 	"Attester of type Device who validated the document"
+Description: "Device that attested to the imaging report Composition."
 * ^context[+].type = #element
 * ^context[=].expression = "Composition.attester.party"
 * value[x] only Reference(Device)
 
 Invariant: eu-imaging-composition-1
-Description: "When a section is empty, the emptyReason element SHALL be present."
+Description: "When a section is empty, the emptyReason extension SHALL be present."
 Severity: #error 
-Expression: "text.exists() or entry.empty().not() or emptyReason.exists() or section.exists() or extension('http://hl7.org/fhir/StructureDefinition/note').value.text.exists()"
+Expression: "entry.empty().not() or emptyReason.exists() or section.exists() or extension('http://hl7.org/fhir/StructureDefinition/note').value.text.exists()"
 
 Invariant: eu-imaging-composition-2
 Description: "A section must contain at least one of text, entries, sub-sections, or an emptyReason."

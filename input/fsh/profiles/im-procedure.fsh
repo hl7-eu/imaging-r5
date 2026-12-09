@@ -2,8 +2,7 @@ Profile: ProcedureEuImaging
 Parent: $EuProcedure
 Title: "Procedure: Imaging Acquisition"
 Description: """
-This profile on Procedure represents the imaging procedure. In this DICOM this is
-referred as the 'Performed Procedure Step' (PPS). This profile is used to capture metadata about the imaging procedure itself.
+Imaging procedure recorded for an Imaging Report, corresponding to a DICOM Performed Procedure Step (PPS).
 """
 * insert SetFmmAndStatusRule( 1, draft )
 
@@ -14,17 +13,7 @@ referred as the 'Performed Procedure Step' (PPS). This profile is used to captur
 // * insert BasedOnServiceRequestOrderEuImagingReference( ServiceRequestOrderEuImagingaccession )
 
 * code 1..1
-* code from ProcedureEuImagingTypeAllowed (required)
-* code.coding 1..*
-* code.coding ^slicing.description = "At least one coding from the SNOMED CT or LOINC procedure type ValueSet is required; additional codings are allowed."
-* code.coding ^slicing.discriminator.type = #value
-* code.coding ^slicing.discriminator.path = "system"
-* code.coding ^slicing.rules = #open
-* code.coding contains snomed 0..* and loinc 0..*
-* code.coding[snomed].system = $sct (exactly)
-* code.coding[snomed].code from ProcedureEuImagingTypeSnomed (preferred)
-* code.coding[loinc].system = $loinc (exactly)
-* code.coding[loinc].code from ProcedureEuImagingTypeLoinc (preferred)
+* code from ProcedureEuImagingType (extensible)
 
 * performer 0..*
   * insert SliceElementWithDescription( #value, function, [[Different performers can be added to the procedure.]] )

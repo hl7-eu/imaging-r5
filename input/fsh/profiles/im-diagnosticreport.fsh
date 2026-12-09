@@ -1,11 +1,7 @@
 Profile: DiagnosticReportEuImaging
 Parent: $EuDiagnosticReport
 Title: "DiagnosticReport: Imaging Report"
-Description: """
-DiagnosticReport profile for Imaging Reports. This document represents the report of an imaging study. It is the anchor resource that refers to all structured data as well as the `Composition` resource that contains the narrative text of the report.   
-The structure of the modelled has been aligned with the DiagnosticResource as defined by [IHE-RAD-IDR](https://build.fhir.org/ig/IHE/RAD.IDR/StructureDefinition-imaging-diagnosticreport.html). As this specification has not been published yet, the relevant extensions have been included in this specification.
-The healthcare professional who interprets the results is identified by `resultsInterpreter[author]`. The Composition author should identify a healthcare professional; its authoring Device may identify the system used to generate the report. Device or Organization as the only Composition author SHOULD only be used when a practitioner was not involved in the imaging acquisition or the practitioner is not known.
-"""
+Description: "Imaging study report that anchors structured results and clinical context and links to the Composition containing its narrative."
 * insert SetFmmAndStatusRule( 1, draft )
 // * insert MandateLanguageAndSecurity
 
@@ -39,10 +35,7 @@ The healthcare professional who interprets the results is identified by `results
 Profile: DiagnosticReportEuImagingMinimalMetadata
 Parent: $EuDiagnosticReport
 Title: "DiagnosticReport: Imaging Report Minimal Metadata"
-Description: """
-DiagnosticReport profile for minimal metadata imaging report exchange. 
-This profile shares all common imaging report modeling with DiagnosticReportEuImaging but does not require a matching Composition resource.
-"""
+Description: "Imaging report metadata with resource or identifier-only order and study links, without a required Composition."
 * insert SetFmmAndStatusRule( 1, draft )
 * insert DiagnosticReportEuImagingCommonRules
 
@@ -222,14 +215,14 @@ Communications captures what communications have been made with other care provi
 Extension: HL7IDRComparisonStudiesExt
 Title: "Extension: HL7IDR DiagnosticReport Comparison Study"
 Id: HL7IDRComparisonStudy
-Description: "Studies used for comparison in part of diagnostic reporting"
+Description: "Imaging studies or selections used for comparison in a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference(ImagingStudyEuImaging or ImagingSelectionEuImaging)
 
 Extension: HL7IDRPatientHistoryExt
 Title: "Extension: HL7IDR Patient History"
 Id: HL7IDRPatientHistory
-Description: "Patient history that are relevant for the report"
+Description: "Reference to patient-history information relevant to a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference
 // * value[x] only Reference(HL7IDRPatientHistoryCondition or HL7IDRPatientHistoryObservation or HL7IDRPatientHistoryProcedure or HL7IDRPatientHistoryFamilyMemberHistory)
@@ -237,28 +230,28 @@ Context: DiagnosticReport
 Extension: HL7IDRImagingProcedureExt
 Title: "Extension: HL7IDR Imaging Procedure"
 Id: HL7IDRImagingProcedure
-Description: "Imaging procedure used for the imaging acquisition and procedure specific information."
+Description: "Procedure, adverse event or radiation-dose observation associated with the imaging procedure."
 Context: DiagnosticReport
 * value[x] only Reference(ProcedureEuImaging or AdverseEvent or ObservationRadiationDoseEuImaging)
 
 Extension: HL7IDRImpressionExt
 Title: "Extension: HL7IDR Impression"
 Id: HL7IDRImpression
-Description: "Impression in the imaging report"
+Description: "Impression content referenced by a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference(ObservationFindingEuImaging or Condition or ImagingSelectionKeyImageEuImaging  or DocumentReferenceKeyImageEuImaging  )
 
 Extension: HL7IDRRecommendationExt
 Title: "Extension: HL7IDR Recommendation"
 Id: HL7IDRRecommendation
-Description: "Recommendations for any follow up actions"
+Description: "Follow-up care or service recommendations associated with a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference($EuCarePlan or $EuServiceRequest )
 
 Extension: HL7IDRCommunicationExt
 Title: "Extension: HL7IDR Communication"
 Id: HL7IDRCommunication
-Description: "Communications captures what communications have been made with other care providers"
+Description: "Communication records associated with a DiagnosticReport."
 Context: DiagnosticReport
 * value[x] only Reference(Communication)
 

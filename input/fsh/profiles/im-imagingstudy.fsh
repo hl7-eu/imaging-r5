@@ -1,9 +1,7 @@
 Profile: ImagingStudyEuImaging
 Parent: ImagingStudy
-Title: "Imaging Study: Reported Study"
-Description: """ 
-This profile represents an imaging study instance.
-"""
+Title: "ImagingStudy: Reported Study"
+Description: "Imaging study reported in an imaging report, supporting Study Instance UID identification, series-level performer details, and retrieval of imaging manifests and images."
 * insert SetFmmAndStatusRule( 1, draft )
 * obeys im-imagingstudy-01
 
@@ -67,14 +65,14 @@ The regions SHALL overlap with the bodysite references from `ImagingStudy.series
 
 Extension: ImagingStudyEuImagingInstanceDescription
 Title: "Extension: Instance Description"
-Description: "A description of the instance in an ImagingStudy."
+Description: "Text description of an instance in an ImagingStudy."
 Context: ImagingStudy.series.instance
 * insert SetFmmAndStatusRule( 1, draft )
 * value[x] only string
 
 Extension: NumberOfFrames
 Title: "Extension: Number of Frames"
-Description: "The number of frames in an ImagingStudy instance as required by Xt-EHR logical ImagingStudy logical model."
+Description: "Frame count for an instance in an ImagingStudy."
 Context: ImagingStudy.series.instance
 * insert SetFmmAndStatusRule( 1, draft )
 * value[x] only integer

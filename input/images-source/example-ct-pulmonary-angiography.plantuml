@@ -1,0 +1,137 @@
+@startuml
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
+
+
+    skinparam linetype ortho
+    skinparam package<<Layout>> {
+        borderColor transparent
+        backgroundColor transparent
+        fontColor transparent
+        stereotypeFontColor transparent
+    }
+    hide <<Layout>> stereotype
+    hide empty members
+    hide circle
+
+    package "Shared actors" {
+        class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+        class Radiologist <<PractitionerRole>> [[./PractitionerRole-PractitionerRoleStructuredReportAuthor.html]]
+        class RadiologistPerson <<Practitioner>> [[./Practitioner-PractitionerStructuredReportAuthor.html]]
+        class Hospital <<Organization>> [[./Organization-OrganizationStructuredReport.html]]
+    }
+
+    package "Order and context" {
+        class Dyspnoea <<Condition>> [[./Condition-CtWorkflowDyspnoea.html]]
+        class Order <<ServiceRequest>> [[./ServiceRequest-CtWorkflowOrder.html]] {
+            identifier: accession number
+        }
+        class ContrastAllergy <<AllergyIntolerance>> [[./AllergyIntolerance-CtWorkflowContrastAllergy.html]]
+    }
+
+    package "Acquisition" {
+        class Scanner <<Device>> [[./Device-CtWorkflowScanner.html]]
+        class Procedure <<Procedure>> [[./Procedure-CtWorkflowProcedure.html]]
+        class ImagingStudy <<ImagingStudy>> [[./ImagingStudy-CtWorkflowImagingStudy.html]]
+        class PriorStudy <<ImagingStudy>> [[./ImagingStudy-CtWorkflowPriorImagingStudy.html]]
+        class ContrastReaction <<AdverseEvent>> [[./AdverseEvent-CtWorkflowContrastReaction.html]]
+        class DoseSr <<ImagingSelection>> [[./ImagingSelection-CtWorkflowDoseSrSelection.html]]
+        class RadiationDose <<Observation>> [[./Observation-CtWorkflowRadiationDose.html]]
+    }
+
+    package "Findings and key images" {
+        class Finding <<Observation>> [[./Observation-CtWorkflowFinding.html]]
+        class KeyImage <<ImagingSelection>> [[./ImagingSelection-CtWorkflowKeyImageSelection.html]]
+        class KeyImageRendering <<DocumentReference>> [[./DocumentReference-CtWorkflowKeyImageDocRef.html]]
+        class Narrative <<Observation>> [[./Observation-CtWorkflowNarrative.html]]
+    }
+
+    package "ReportGroup" as ReportGroup <<Layout>> {
+        package "Report" {
+            class DiagnosticReport <<DiagnosticReport>> [[./DiagnosticReport-CtWorkflowDiagnosticReport.html]]
+            class Composition <<Composition>> [[./Composition-CtWorkflowComposition.html]]
+        }
+
+        package "Communication and follow-up" {
+            class CriticalResultCall <<Communication>> [[./Communication-CtWorkflowCriticalResultCall.html]]
+            class FollowUp <<ServiceRequest>> [[./ServiceRequest-CtWorkflowFollowUp.html]]
+        }
+    }
+
+    note "All resources have Patient as subject.\nbasedOn references to the order carry\nthe accession number." as SubjectNote
+    SubjectNote .. Patient
+
+    Composition -[hidden]down- CriticalResultCall
+
+    Radiologist --> RadiologistPerson: practitioner
+    Radiologist --> Hospital: organization
+
+    Order --> Radiologist: requester
+
+    Procedure --> Radiologist: performer
+    Procedure --> Scanner: performer
+
+    ImagingStudy --> Order: basedOn
+    ImagingStudy --> Radiologist: series.performer
+    ImagingStudy --> Scanner: series.performer
+    ImagingStudy --> Hospital: series.performer
+
+    ContrastReaction --> Procedure: suspectEntity
+
+    ContrastReaction --> ContrastAllergy: contributingFactor
+
+
+
+    DoseSr --> ImagingStudy: derivedFrom[study]
+
+    RadiationDose --> Order: basedOn
+    RadiationDose --> Procedure: partOf
+    RadiationDose --> Scanner: device
+    RadiationDose --> ImagingStudy: derivedFrom
+
+
+    KeyImage --> ImagingStudy: derivedFrom[study]
+    KeyImage --> Radiologist: performer[pracRole].actor
+    Finding --> KeyImage: derivedFrom
+
+    Finding --> Order: basedOn
+    Narrative --> Order: basedOn
+
+    KeyImageRendering --> Radiologist: author[performer]
+
+
+    DiagnosticReport --> Order: basedOn
+
+    DiagnosticReport --> ImagingStudy: study
+    DiagnosticReport --> Composition: composition
+
+    DiagnosticReport --> Radiologist: resultsInterpreter
+    DiagnosticReport --> Hospital: performer
+    DiagnosticReport --> Dyspnoea: extension[patientHistory]
+    DiagnosticReport --> ContrastAllergy: extension[patientHistory]
+    DiagnosticReport --> PriorStudy: extension[comparison]
+    DiagnosticReport --> Procedure: extension[procedure]
+    DiagnosticReport --> ContrastReaction: extension[procedure]
+    DiagnosticReport --> RadiationDose: extension[procedure]
+    DiagnosticReport --> Finding: result, extension[impression]
+    DiagnosticReport --> Narrative: result
+    DiagnosticReport -down-> FollowUp: extension[recommendation]
+    DiagnosticReport -down-> CriticalResultCall: extension[communication]
+
+    Composition --> DiagnosticReport: extension[diagnosticReport]
+    Composition --> ImagingStudy: section[imagingstudy]
+    Composition --> Order: section[order]
+    Composition --> Dyspnoea: section[history]
+    Composition --> Procedure: section[procedure]
+    Composition --> PriorStudy: section[comparison]
+    Composition --> Finding: section[findings],\nsection[impression]
+    Composition --> KeyImage: section[findings].entry[image]
+    Composition --> KeyImageRendering: section[findings].entry[image]
+    Composition -down-> CriticalResultCall: section[communication].entry
+    Composition -down-> FollowUp: section[recommendation]
+    Composition --> Narrative: section[report]
+    Composition --> Radiologist: author
+    Composition --> Hospital: author, custodian
+    Composition --> RadiologistPerson: attester[legalAuthenticator]
+    Composition --> Scanner: attester[validator]\n(deviceAttester)
+@enduml

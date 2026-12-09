@@ -1,7 +1,7 @@
 Instance: WeightObservation
 InstanceOf: Observation
 Title: "Observation: patient weight"
-Description: "Patient weight in echo report history section"
+Description: "Patient weight in the echo report history section."
 Usage: #example
 * status = #final
 * effectiveDateTime = "2023-06-01"
@@ -18,7 +18,7 @@ Usage: #example
 Instance: HeightObservation
 InstanceOf: Observation
 Title: "Observation: patient height"
-Description: "Patient height in echo report history section"
+Description: "Patient height in the echo report history section."
 Usage: #example
 * status = #final
 * effectiveDateTime = "2023-06-01"
@@ -36,7 +36,7 @@ Usage: #example
 Instance: HRObservation
 InstanceOf: Observation
 Title: "Observation: patient heart rate"
-Description: "Patient height in echo report history section"
+Description: "Patient heart rate in the echo report history section."
 Usage: #example
 * status = #final
 * effectiveDateTime = "2023-06-01"
@@ -53,7 +53,7 @@ Usage: #example
 Instance: BPObservation
 InstanceOf: Observation
 Title: "Observation: patient blood pressure"
-Description: "Patient blood pressure in echo report history section"
+Description: "Patient blood pressure in the echo report history section."
 Usage: #example
 * status = #final
 * effectiveDateTime = "2023-06-01"
@@ -75,5 +75,3 @@ Usage: #example
     * code = #mm[Hg]
     * system = "http://unitsofmeasure.org"
 * performer = Reference(PractitionerStructuredReportAuthor)
-
-

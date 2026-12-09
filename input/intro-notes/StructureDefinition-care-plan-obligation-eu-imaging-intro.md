@@ -1,1 +1,5 @@
-In this implementation guide, CarePlan represents recommended follow-up care or imaging suggested by an imaging report. Examples include further diagnostic assessment with a different imaging study or consultation with a particular clinical specialty. These recommendations are usually recorded in the recommendation section of the report.
+This generated profile adds EHDS Imaging Report obligation metadata to CarePlan.
+It maps CarePlan description content to the report recommendation description and
+records the Imaging Report Producer's `SHOULD:able-to-populate` obligation. The
+profile does not add data constraints beyond its CarePlan base; consult its
+obligation extensions for the exact mapped elements.

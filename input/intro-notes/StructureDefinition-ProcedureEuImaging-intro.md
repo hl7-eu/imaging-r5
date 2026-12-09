@@ -1,8 +1,11 @@
-This profile represents an imaging acquisition as a Procedure, corresponding to a
-DICOM Performed Procedure Step. It supports recording the procedure and its
-performers, including the imaging device.
+This profile represents the imaging procedure reported in an Imaging Report. In DICOM, this corresponds to the Performed Procedure Step (PPS).
 
-`Procedure.code` requires at least one coding from the allowed imaging
-procedure type ValueSet; text alone is not sufficient. Additional codings from
-SNOMED CT, LOINC, or other code systems may also be included. See the coding
-guidance below.
+The Procedure section of an Imaging Report can describe the procedure type, anatomy, timing, and facility, as well as imaging technique and other details of the examination. This profile requires a procedure `code` from the `ProcedureEuImagingType` value set (extensible). It also supports optional performers, distinguished as healthcare professionals and imaging equipment. Each performer has a required function; the professional reference is constrained to the EU PractitionerRole profile, and the imaging-equipment reference to `DeviceEuImaging`.
+
+These profile constraints identify the procedure and its performers; the broader Procedure-section context does not make every possible examination detail mandatory.
+
+### Examples
+
+- [Performed CTPA](Procedure-CtWorkflowProcedure.html): the performed contrast-enhanced chest CT, showing both the healthcare-professional and the imaging-device performer.
+
+See the [CT pulmonary angiography](example-ct-pulmonary-angiography.html) scenario for these examples in context. The [Examples](examples.html) page gives an overview of all example scenarios.

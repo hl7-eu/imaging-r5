@@ -2,7 +2,7 @@
 Profile: DeviceEuImaging
 Parent: Device
 Title: "Device: Imaging Device"
-Description: """The device the made the image."""	
+Description: "An imaging device identified in an EU Imaging Report."
 * insert SetFmmAndStatusRule( 1, draft )
 
 //R4* extension contains http://hl7.org/fhir/5.0/StructureDefinition/extension-Device.category named imagingCategory 1..1

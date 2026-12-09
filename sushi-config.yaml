@@ -48,7 +48,6 @@ dependencies:
     version: 7.1.0
     
 
-    
 pages:
   index.md:
     title: Home
@@ -74,8 +73,6 @@ pages:
     title: System actors
   use-cases.md:
     title: Use Cases
-  related-specifications.md:
-    title: Related specifications
   data-formats.md:
     title: Data formats
   examples.md:
@@ -86,6 +83,12 @@ pages:
       title: Example semi structured report
     example-structured.md:
       title: Example structured report
+    example-ct-pulmonary-angiography.md:
+      title: Example CT pulmonary angiography
+    example-obstetric-ultrasound.md:
+      title: Example obstetric ultrasound
+    example-report-lifecycle-and-dose.md:
+      title: Example report lifecycle and radiation dose
   xtehr-mapping.md:
     title: Mapping to EHDS Logical Model profiles
   patterns-and-guidelines.md:
@@ -100,6 +103,8 @@ pages:
       title: Structural artifacts
     artifacts-obligations.md:
       title: Obligations
+    imaging-report.md:
+      title: Imaging Report
 # The parameters property represents IG.definition.parameter. Rather
 # than a list of code/value pairs (as in the ImplementationGuide
 # resource), the code is the YAML key. If a parameter allows repeating
@@ -156,9 +161,8 @@ menu:
   Functional:
     System actors: actors-and-transactions.html
     Use Cases: use-cases.html
-    Related specifications: related-specifications.html
   Implementation:
-    Imaging Report: StructureDefinition-BundleReportEuImaging.html
+    Imaging Report: imaging-report.html
     Data formats: data-formats.html
     Imaging Report Examples: examples.html
     Mapping to EHDS Logical Model profiles: xtehr-mapping.html

@@ -14,11 +14,9 @@ The figure below shows the pdf of the report. The document is annotated to show 
 
 The set of resources related to this example is much larger than the previous one so a uml diagram does not really add value. Instead we will focus on some aspects of the example.
 
-In this example, the PDF is the source document from which the structured report is derived. The `Composition` identifies it through `relatesTo` with the `transforms` relationship and a stable identifier; the PDF remains available as a `Binary` in the Bundle. It is not an equivalent rendering of the `Composition`, so it is not included in `DiagnosticReport.presentedForm`.
-
 The figure below shows the main structure of the report.
 
-<figure>
+<figure class="diagram">
   {% include example-structured-base.svg %}
   <figcaption><b>Figure 4: FHIR objects in the Semi-Structured Report</b></figcaption>
   <p></p>
@@ -28,7 +26,7 @@ As in the previous example, a document `Bundle` contains all resources of the re
 
 This report contains structured data in the patient history section. It points to height, weight, heart rate and blood pressure observations for the patient.
 
-<figure>
+<figure class="diagram">
   {% include example-structured-history.svg %}
   <figcaption><b>Figure 5: History</b></figcaption>
   <p></p>
@@ -36,7 +34,7 @@ This report contains structured data in the patient history section. It points t
 
 The finding sections hold the notes indicated in the report and references to observations of the different wall motion index scores of the different segments indicated in the graph on page three of the report. These observations include a reference to a {% if isR4 %}[[[Media]]]{% else %}[[[DocumentReference]]]{% endif %} resource which holds the image itself.
 
-<figure>
+<figure class="diagram">
   {% include example-structured-findings.svg %}
   <figcaption><b>Figure 6: Findings</b></figcaption>
   <p></p>
@@ -46,7 +44,7 @@ The document contains two key images. These are included as {% if isR4 %}[[[Medi
 
 The figure below illustrates the way the conclusion is represented.
 
-<figure>
+<figure class="diagram">
   {% include example-structured-conclusion.svg %}
   <figcaption><b>Figure 7: Conclusion and Recommendations</b></figcaption>
   <p></p>

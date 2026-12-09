@@ -2,9 +2,7 @@ Profile: ServiceRequestOrderEuImaging
 Parent: $EuServiceRequest
 Title: "ServiceRequest: Imaging Order"
 Description: """
-This profile on ServiceRequest represents the order for the Imaging Study and report. In DICOM this is referred
-to as the *Requested Procedure*. The `code` element represents the requested imaging procedure type which includes
-the requested modality.
+An imaging order for a requested imaging procedure.
 """
 
 * insert SetFmmAndStatusRule( 1, draft )
@@ -15,13 +13,15 @@ the requested modality.
 * category[imaging] = $sct#363679005 // "Imaging"
 
 * identifier
-  * insert SliceElement( #value, type )
-* identifier contains accessionNumber 0..1
+  * insert SliceElement( #profile, $this )
+* identifier contains accessionNumber 0..*
 * identifier[accessionNumber] only AccessionNumberIdentifierEuImaging
+// Enforce accession conformance even when an identifier fails profile-based slice matching.
+* obeys eu-imaging-order-accession
 
 * code
   * ^short = "Requested procedure"
-* code from ProcedureEuImagingTypeSnomed (example)
+* code from ProcedureEuImagingType (example)
 
 //R4* supportingInfo.extension contains 
 //R4    http://hl7.org/fhir/5.0/StructureDefinition/extension-ServiceRequest.supportingInfo named codeableConcept 0..*
@@ -61,6 +61,11 @@ the requested modality.
 //   * ^definition = "The reason for the order. Can be coded, textual or a reference to a structured element."
 
 
+
+Invariant: eu-imaging-order-accession
+Description: "Every identifier coded as ACSN SHALL conform to the Accession Number Identifier profile."
+Severity: #error
+Expression: "identifier.where(type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists()).all(conformsTo('http://hl7.eu/fhir/imaging-r5/StructureDefinition/AccessionNumberIdentifierEuImaging'))"
 
 Mapping: DicomToServiceRequestOrderEuImaging
 Source: ServiceRequestOrderEuImaging

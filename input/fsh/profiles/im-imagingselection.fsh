@@ -2,7 +2,7 @@
 Profile: ImagingSelectionEuImaging
 Parent: ImagingSelection
 Title: "ImagingSelection: General"
-Description: "Imaging Selection"
+Description: "Patient-scoped selection of imaging data from a study."
 * insert SetFmmAndStatusRule( 1, draft )
 * subject only Reference( $EuPatient )
 
@@ -14,7 +14,7 @@ Description: "Imaging Selection"
 Profile: SrInstanceImagingSelectionEuImaging
 Parent: ImagingSelectionEuImaging
 Title: "ImagingSelection: DICOM SR Instance"
-Description: "Imaging Selection referring to a DICOM SR instance"
+Description: "DICOM SR instance identified by its SOP Instance UID."
 * insert SetFmmAndStatusRule( 1, draft )
 * identifier 1..*
   * insert SliceElement( #value, type )

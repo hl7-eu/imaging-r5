@@ -1,0 +1,34 @@
+@startuml
+
+    skinparam packageBackgroundColor #FFFFFF
+    skinparam classBackgroundColor #EEEEEE
+    skinparam nodesep 90
+    skinparam ranksep 90
+    hide empty members
+    hide circle
+
+    package "Report" {
+        class DiagnosticReport <<DiagnosticReport>> [[./DiagnosticReport-CtWorkflowDiagnosticReport.html]]
+        class Composition <<Composition>> [[./Composition-CtWorkflowComposition.html]]
+    }
+
+    class Patient <<Patient>> [[./Patient-PatientStructuredReport.html]]
+
+    package "Order and context" {
+        class Dyspnoea <<Condition>> [[./Condition-CtWorkflowDyspnoea.html]]
+        class Order <<ServiceRequest>> [[./ServiceRequest-CtWorkflowOrder.html]]
+        class ContrastAllergy <<AllergyIntolerance>> [[./AllergyIntolerance-CtWorkflowContrastAllergy.html]]
+    }
+
+    note "All resources have Patient as subject." as SubjectNote
+    SubjectNote .. Patient
+
+
+    DiagnosticReport <-right-> Composition: composition /\nextension[diagnosticReport]
+
+    DiagnosticReport -down-> Order: basedOn
+    DiagnosticReport -down-> Dyspnoea: extension[patientHistory]
+    DiagnosticReport -down-> ContrastAllergy: extension[patientHistory]
+    Composition -down-> Order: section[order]
+    Composition -down-> Dyspnoea: section[history]
+@enduml
