@@ -1,6 +1,12 @@
 {% include variable-definitions.md %}
 {% include profile-references.md %}
 
+### Choosing the report Bundle profile
+
+Use `BundleReportEuImaging` for Imaging Reports exchanged as a `document` Bundle containing structured report content, including a `Composition` and `DiagnosticReport`, as described in the [section-structured report format](data-formats.html#section-structured-report-with-processable-narrative).
+
+Do not use this profile for reports exchanged only in renderable form with minimal metadata. Use the [BundleReportMinimalMetadataEuImaging](StructureDefinition-BundleReportMinimalMetadataEuImaging.html) profile for that collection Bundle format.
+
 The imaging report represents a report made by a radiologist based on an imaging study.
 
 ### Overview
@@ -20,7 +26,20 @@ As described by {{iheIDR}}, all radiology reports contain similar information. T
 
 General information on the report. Most of the information elements in this part of the report overlap with other clinical reports. The document header includes information on the patient, source organization, author, attester and custodian of the report.
 
-The author should identify a healthcare professional. A Device may also be used to indicate the system used to generate the report. Device or Organization as the only author SHOULD only be used when a practitioner was not involved in the imaging acquisition or the practitioner is not known.
+`Composition.author` identifies those responsible for the report content. An Imaging Report can have multiple authors, for example when radiologists from different specialties collaborate or when a resident and an attending radiologist both contribute to a report. The author should identify a healthcare professional. A Device may also identify the system used to generate the report. Device or Organization as the only author SHOULD only be used when a practitioner was not involved in the imaging acquisition or the practitioner is not known.
+
+`Composition.attester[validator]` identifies a party that validates report results, while `Composition.attester[legalAuthenticator]` identifies a party taking legal responsibility for the document. These roles are distinct from authorship and should only be represented when they are known in the workflow. `Composition.custodian` identifies the organization responsible for maintaining the document.
+
+| Composition element | Related DiagnosticReport element | Relationship |
+|---|---|---|
+| `author` (healthcare professional) | `resultsInterpreter[author]` | Identifies the primary interpreter; it does not necessarily represent every Composition author or contributor. |
+| `authoringDevice` | None specified in this guide | Identifies the system used to generate the Composition. |
+| `author` (Organization) | `performer[organization]` | Identifies the organization producing the report; this is not necessarily the Composition custodian. |
+| `attester[validator]` | None specified in this guide | Records validation of results when that role is represented in the workflow. |
+| `attester[legalAuthenticator]` | None specified in this guide | Records legal authentication when that role is represented in the workflow. |
+| `custodian` | None specified in this guide | Identifies the organization maintaining the Composition document. |
+
+Compositions may be assembled by a system at query time, including when source systems store only a `DiagnosticReport`. In these cases, do not assume that an attester or legal authenticator is present, and do not infer one from DiagnosticReport fields. Use the DiagnosticReport fields for the participant information they actually represent. For more information about document participants and dynamics, see {{fhirClinicalDocuments}}.
 
 #### Document sections
 
@@ -65,6 +84,8 @@ The information in this section is typically more detailed than what is listed a
 Any deficiencies of the study may also be described here, such as whether the imaging was incomplete or if there were quality issues that prevented interpretation of some part of the study or otherwise compromise the sensitivity and specificity of the examination. In the event that a patient was unable to undergo imaging, for example due to claustrophobia or a seizure, a report might still be produced and this section would note that the exam was not performed and provide a reason.
 
 While the actual instructions given to the patient are not typically listed in the report, some mention the fact that instructions were given, and perhaps that risks were discussed, and consent was obtained. Procedure notes from the technologist are typically captured elsewhere, but significant details such as adverse patient reactions, or things that may affect the quality of the study, may be included here.
+
+Complications that occur during the procedure should be documented in this section. Examples include an adverse reaction to medication, a patient falling from the examination table, claustrophobia requiring multiple imaging attempts, post-biopsy bleeding, contrast extravasation due to IV misplacement, and artifact caused by an aneurysm clip. When a complication is represented as a structured adverse event, use the [[[AdverseEventEuImaging]]] profile and reference it from the Procedure section's adverse-event entry. Free-text descriptions may be included in `Composition.section[procedure].text`; when there is a large amount of information, subsections may be used to organize it.
 
 Procedure details that may be required for billing are sometimes included here as well.
 
@@ -124,7 +145,7 @@ Typically a [[[Communication]]] resource is used to represent such an event.
 
 ##### Report
 
-When the report is represented as one complete narrative rather than separate document sections, `Composition.section[report]` carries the full report content. This section is distinct from `Composition.extension[diagnosticreport-reference]`, which points to the corresponding `DiagnosticReport` resource; the extension references the resource and does not carry the report content.
+When the report is represented as one complete narrative rather than separate document sections, `Composition.section[report]` carries the full report content.
 
 ### Representing unstructured (narrative) text in the report
 
@@ -153,7 +174,7 @@ Document versioning is tracked using different concepts:
 * issue/last-edit date: the date the document is issued/last changed.
 * version: the version number of the document.
 * related document: optional references to the version of the document this one replaces.
- 
+
 These fields are present on the key resources of this IG as is illustrated by the table below:
 
 | Concept | DiagnosticReportEuImaging | CompositionEuImaging | BundleReportEuImaging |
@@ -164,7 +185,7 @@ These fields are present on the key resources of this IG as is illustrated by th
 | document created/assembled | - | - | timestamp |
 | version | extension[artifactVersion] | {%if isR4%}extension[version]{%else%}version{%endif%} | - |
 | related | - | relatesTo | - |
- 
+
 
 Imaging Report Producers SHOULD include version information in the documents, Consumers SHOULD take versioning into account.
 
