@@ -321,7 +321,7 @@ The following table shows the mapping from EHDSImagingReport logical model eleme
       <tr>
         <td>header.accessionNumber</td>
         <td>equivalent</td>
-        <td><a href="./StructureDefinition-ServiceRequestOrderEuImaging.html">ServiceRequestOrderEuImaging</a></td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
         <td>identifier[accessionNumber]</td>
         <td></td>
       </tr>
@@ -386,7 +386,14 @@ The following table shows the mapping from EHDSImagingReport logical model eleme
         <td>equivalent</td>
         <td><a href="./StructureDefinition-CompositionEuImaging.html">CompositionEuImaging</a></td>
         <td>extension[basedOn]</td>
-        <td></td>
+        <td>References a Placer Order.</td>
+      </tr>
+      <tr>
+        <td>body.orderInformation.orderId</td>
+        <td>equivalent</td>
+        <td><a href="./StructureDefinition-CompositionEuImaging.html">CompositionEuImaging</a></td>
+        <td>extension[basedOn]</td>
+        <td>References an Imaging Service Request.</td>
       </tr>
       <tr>
         <td>body.orderInformation.orderId</td>
@@ -398,23 +405,44 @@ The following table shows the mapping from EHDSImagingReport logical model eleme
       <tr>
         <td>body.orderInformation.orderDateAndTime</td>
         <td>equivalent</td>
-        <td><a href="./StructureDefinition-ServiceRequestOrderEuImaging.html">ServiceRequestOrderEuImaging</a></td>
+        <td><a href="./StructureDefinition-ServiceRequestPlacerOrderEuImaging.html">ServiceRequestPlacerOrderEuImaging</a></td>
         <td>authoredOn</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>body.orderInformation.orderDateAndTime</td>
+        <td>equivalent</td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
+        <td>authoredOn</td>
+        <td>Alternative when a single request represents both roles.</td>
+      </tr>
+      <tr>
+        <td>body.orderInformation.orderPlacer[<a href="http://www.xt-ehr.eu/fhir/models/StructureDefinition/EHDSHealthProfessional">EHDSHealthProfessional</a>]</td>
+        <td>equivalent</td>
+        <td><a href="./StructureDefinition-ServiceRequestPlacerOrderEuImaging.html">ServiceRequestPlacerOrderEuImaging</a></td>
+        <td>requester</td>
         <td></td>
       </tr>
       <tr>
         <td>body.orderInformation.orderPlacer[<a href="http://www.xt-ehr.eu/fhir/models/StructureDefinition/EHDSHealthProfessional">EHDSHealthProfessional</a>]</td>
         <td>equivalent</td>
-        <td><a href="./StructureDefinition-ServiceRequestOrderEuImaging.html">ServiceRequestOrderEuImaging</a></td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
         <td>requester</td>
+        <td>Alternative when a single request represents both roles.</td>
+      </tr>
+      <tr>
+        <td>body.orderInformation.orderReason[CodeableConcept]</td>
+        <td>equivalent</td>
+        <td><a href="./StructureDefinition-ServiceRequestPlacerOrderEuImaging.html">ServiceRequestPlacerOrderEuImaging</a></td>
+        <td>reason.concept</td>
         <td></td>
       </tr>
       <tr>
         <td>body.orderInformation.orderReason[CodeableConcept]</td>
         <td>equivalent</td>
-        <td><a href="./StructureDefinition-ServiceRequestOrderEuImaging.html">ServiceRequestOrderEuImaging</a></td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
         <td>reason.concept</td>
-        <td></td>
+        <td>Alternative when the reason is recorded on the Imaging Service Request.</td>
       </tr>
       <tr>
         <td>body.orderInformation.orderReason[<a href="http://www.xt-ehr.eu/fhir/models/StructureDefinition/EHDSCondition">EHDSCondition</a>]</td>
@@ -440,9 +468,16 @@ The following table shows the mapping from EHDSImagingReport logical model eleme
       <tr>
         <td>body.orderInformation.clinicalQuestion</td>
         <td>source-is-narrower-than-target</td>
-        <td><a href="./StructureDefinition-ServiceRequestOrderEuImaging.html">ServiceRequestOrderEuImaging</a></td>
+        <td><a href="./StructureDefinition-ServiceRequestPlacerOrderEuImaging.html">ServiceRequestPlacerOrderEuImaging</a></td>
         <td>reason.concept</td>
-        <td>Order reason and clinical question map to the same element by design choice</td>
+        <td>Order reason and clinical question share this element.</td>
+      </tr>
+      <tr>
+        <td>body.orderInformation.clinicalQuestion</td>
+        <td>source-is-narrower-than-target</td>
+        <td><a href="./StructureDefinition-ImagingServiceRequestEuImaging.html">ImagingServiceRequestEuImaging</a></td>
+        <td>reason.concept</td>
+        <td>Clinical question may also be recorded on the Imaging Service Request.</td>
       </tr>
       <tr>
         <td>body.supportingInformation</td>

@@ -1,6 +1,12 @@
 {% include variable-definitions.md %}
 {% include profile-references.md %}
 
+### Choosing the report Bundle profile
+
+Use `BundleReportEuImaging` for Imaging Reports exchanged as a `document` Bundle containing structured report content, including a `Composition` and `DiagnosticReport`, as described in the [section-structured report format](data-formats.html#section-structured-report-with-processable-narrative).
+
+Do not use this profile for reports exchanged only in renderable form with minimal metadata. Use the [BundleReportMinimalMetadataEuImaging](StructureDefinition-BundleReportMinimalMetadataEuImaging.html) profile for that collection Bundle format.
+
 The imaging report represents a report made by a radiologist based on an imaging study.
 
 ### Overview
@@ -20,7 +26,20 @@ As described by {{iheIDR}}, all radiology reports contain similar information. T
 
 General information on the report. Most of the information elements in this part of the report overlap with other clinical reports. The document header includes information on the patient, source organization, author, attester and custodian of the report.
 
-The author should identify a healthcare professional. A Device may also be used to indicate the system used to generate the report. Device or Organization as the only author SHOULD only be used when a practitioner was not involved in the imaging acquisition or the practitioner is not known.
+`Composition.author` identifies those responsible for the report content. An Imaging Report can have multiple authors, for example when radiologists from different specialties collaborate or when a resident and an attending radiologist both contribute to a report. The author should identify a healthcare professional. A Device may also identify the system used to generate the report. Device or Organization as the only author SHOULD only be used when a practitioner was not involved in the imaging acquisition or the practitioner is not known.
+
+`Composition.attester[validator]` identifies a party that validates report results, while `Composition.attester[legalAuthenticator]` identifies a party taking legal responsibility for the document. These roles are distinct from authorship and should only be represented when they are known in the workflow. `Composition.custodian` identifies the organization responsible for maintaining the document.
+
+| Composition element | Related DiagnosticReport element | Relationship |
+|---|---|---|
+| `author` (healthcare professional) | `resultsInterpreter[author]` | Identifies the primary interpreter; it does not necessarily represent every Composition author or contributor. |
+| `authoringDevice` | None specified in this guide | Identifies the system used to generate the Composition. |
+| `author` (Organization) | `performer[organization]` | Identifies the organization producing the report; this is not necessarily the Composition custodian. |
+| `attester[validator]` | None specified in this guide | Records validation of results when that role is represented in the workflow. |
+| `attester[legalAuthenticator]` | None specified in this guide | Records legal authentication when that role is represented in the workflow. |
+| `custodian` | None specified in this guide | Identifies the organization maintaining the Composition document. |
+
+Compositions may be assembled by a system at query time, including when source systems store only a `DiagnosticReport`. In these cases, do not assume that an attester or legal authenticator is present, and do not infer one from DiagnosticReport fields. Use the DiagnosticReport fields for the participant information they actually represent. For more information about document participants and dynamics, see {{fhirClinicalDocuments}}.
 
 #### Document sections
 
@@ -38,11 +57,20 @@ For a detailed description of the possible use cases and how to represent the im
 
 ##### Order
 
-The order section contains information on the orders that resulted in the studies and this report. It includes information such as one or many `AccessionNumbers`, the identity of the referring physician or organization, the indication for examination, and, ideally, additional patient context and specific clinical questions provided by the referring physician. Clinical questions are sometimes of the form “Follow-up X”, where X is an existing known finding (perhaps from a previous exam), or “Rule out X”, where X is a condition for which imaging input is requested on whether or not it is present. Indications are also, hopefully, provided to provide important clinical context to the imaging clinician, and to support assessment of the appropriateness of the order and/or billing. If indications are not present, they are sometimes sought out by imaging staff.
+The order section contains information on the orders that resulted in the studies and this report. It includes information such as the Accession Number, the identity of the referring physician or organization, the indication for examination, and, ideally, additional patient context and specific clinical questions provided by the referring physician. Clinical questions are sometimes of the form “Follow-up X”, where X is an existing known finding (perhaps from a previous exam), or “Rule out X”, where X is a condition for which imaging input is requested on whether or not it is present. Indications are also, hopefully, provided to provide important clinical context to the imaging clinician, and to support assessment of the appropriateness of the order and/or billing. If indications are not present, they are sometimes sought out by imaging staff.
 
 > Note: “Rule out X”, while somewhat helpful for the imaging clinician, can be problematic for billing since the symptoms that suggest the possible presence of the condition and establish the medical necessity of the imaging exam are implied, but not captured. Site practices increasingly deprecate such wording.
 
-In this specification, the order is represented by the [[[ServiceRequestOrderEuImaging]]] profile.
+The requester and the imaging department may represent different stages of the workflow:
+
+- The [[[ServiceRequestPlacerOrderEuImaging]]] represents the requester's Placer Order, including the clinical question or reason, requester, order date and requested orderable, which may be generic. It may carry a Placer Order ID (`PLAC`) and a Filler Order ID (`FILL`), but not an Accession Number.
+- The [[[ImagingServiceRequestEuImaging]]] represents the department's Imaging Service Request, including the protocolled requested procedure and Accession Number (`ACSN`). It may also carry a Filler Order ID and Placer Order IDs.
+
+The Placer Order ID, Filler Order ID and Accession Number are distinct identifiers. An Imaging Service Request SHALL reference each distinct Placer Order it fulfils using `basedOn`; multiple orders may be related in either direction. A Placer Order ID may be carried in `basedOn.identifier` and/or directly on the Imaging Service Request. If both identify the same order, they must agree; a direct identifier does not replace `basedOn`.
+
+The Order section MAY reference at most one Placer Order and one Imaging Service Request. Further related Placer Orders can be followed through the Imaging Service Request's `basedOn` references when those resources are available; they are not necessarily included in the report. An identifier-only Order reference uses identifier type `PLAC` for a Placer Order or `ACSN` for an Imaging Service Request. Accession-number-based references from other resources target the Imaging Service Request.
+
+If a department does not distinguish the two orders, one ServiceRequest conforming to [[[ImagingServiceRequestEuImaging]]] MAY represent both roles; it does not reference itself. The performed procedure is described separately in the Procedure section and can be more specific than the original requested orderable.
 
 ##### History
 
@@ -65,6 +93,8 @@ The information in this section is typically more detailed than what is listed a
 Any deficiencies of the study may also be described here, such as whether the imaging was incomplete or if there were quality issues that prevented interpretation of some part of the study or otherwise compromise the sensitivity and specificity of the examination. In the event that a patient was unable to undergo imaging, for example due to claustrophobia or a seizure, a report might still be produced and this section would note that the exam was not performed and provide a reason.
 
 While the actual instructions given to the patient are not typically listed in the report, some mention the fact that instructions were given, and perhaps that risks were discussed, and consent was obtained. Procedure notes from the technologist are typically captured elsewhere, but significant details such as adverse patient reactions, or things that may affect the quality of the study, may be included here.
+
+Complications that occur during the procedure should be documented in this section. Examples include an adverse reaction to medication, a patient falling from the examination table, claustrophobia requiring multiple imaging attempts, post-biopsy bleeding, contrast extravasation due to IV misplacement, and artifact caused by an aneurysm clip. When a complication is represented as a structured adverse event, use the [[[AdverseEventEuImaging]]] profile and reference it from the Procedure section's adverse-event entry. Free-text descriptions may be included in `Composition.section[procedure].text`; when there is a large amount of information, subsections may be used to organize it.
 
 Procedure details that may be required for billing are sometimes included here as well.
 
@@ -124,7 +154,7 @@ Typically a [[[Communication]]] resource is used to represent such an event.
 
 ##### Report
 
-When the report is represented as one complete narrative rather than separate document sections, `Composition.section[report]` carries the full report content. This section is distinct from `Composition.extension[diagnosticreport-reference]`, which points to the corresponding `DiagnosticReport` resource; the extension references the resource and does not carry the report content.
+When the report is represented as one complete narrative rather than separate document sections, `Composition.section[report]` carries the full report content.
 
 ### Representing unstructured (narrative) text in the report
 
@@ -153,7 +183,7 @@ Document versioning is tracked using different concepts:
 * issue/last-edit date: the date the document is issued/last changed.
 * version: the version number of the document.
 * related document: optional references to the version of the document this one replaces.
- 
+
 These fields are present on the key resources of this IG as is illustrated by the table below:
 
 | Concept | DiagnosticReportEuImaging | CompositionEuImaging | BundleReportEuImaging |
@@ -164,7 +194,7 @@ These fields are present on the key resources of this IG as is illustrated by th
 | document created/assembled | - | - | timestamp |
 | version | extension[artifactVersion] | {%if isR4%}extension[version]{%else%}version{%endif%} | - |
 | related | - | relatesTo | - |
- 
+
 
 Imaging Report Producers SHOULD include version information in the documents, Consumers SHOULD take versioning into account.
 

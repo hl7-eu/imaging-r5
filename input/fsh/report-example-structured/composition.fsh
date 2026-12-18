@@ -36,7 +36,7 @@ Usage: #example
 * type = http://www.ama-assn.org/go/cpt#93351 "STRESS TTE COMPLETE"
 
 * category[diagnostic-service] = http://terminology.hl7.org/CodeSystem/v2-0074#CUS "Cardiac Ultrasound"
-* category[imaging] = http://hl7.eu/fhir/eu-health-data-api/CodeSystem/eehrxf-document-priority-category-cs#Medical-Imaging
+* category[imaging] = http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api#Medical-Imaging
 * category[imaging-report] = $loinc#85430-7 //Diagnostic imaging report
   
 * author[author] = Reference(PractitionerRoleStructuredReportAuthor)
@@ -60,15 +60,11 @@ Usage: #example
 * section[order]
   * text
     * status = #generated
-    * div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\">Accession Number: 87654321</div>"
+    * div = "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en-GB\" lang=\"en-GB\">Placer Orders P-1001 and P-1002 requested cardiac imaging; the protocolled stress echocardiography request has Accession Number 87654321 and Filler Order ID F-1001.</div>"
   * title = "Order"
   * code = $loinc#55115-0 "Requested imaging studies information Document"
-  * entry[+]
-    * type = #ServiceRequest
-    * identifier
-      * type   = http://terminology.hl7.org/CodeSystem/v2-0203#ACSN
-      * system = "http://example.org/myhosptital/accessionsystem"
-      * value  = "87654321" // invented - not there in the report
+  * entry[placerOrder] = Reference(PlacerOrderStructured1)
+  * entry[imagingServiceRequest] = Reference(ImagingServiceRequestStructured)
 
 ///////////////////////////////////////////////////////////////////////
 * section[history]
