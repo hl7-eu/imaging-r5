@@ -1,0 +1,2927 @@
+{
+  "profiles" : [{
+    "url" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging",
+    "tests" : [{
+      "source" : "procedure-generic-imaging.json",
+      "description" : "A Procedure with the generic SNOMED CT Imaging code is valid.",
+      "valid" : true,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.org/fhir/StructureDefinition/Binary|5.0.0"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Procedure"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Procedure"]
+        }]
+      }
+    },
+    {
+      "source" : "procedure-loinc-only.json",
+      "description" : "A Procedure with only a LOINC coding is valid.",
+      "valid" : true,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Procedure"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Procedure"]
+        }]
+      }
+    },
+    {
+      "source" : "procedure-loinc-outside-valueset.json",
+      "description" : "A LOINC coding outside the imaging procedure ValueSet does not satisfy the required binding.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 5
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_1_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Allowed Imaging Procedure Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-allowed|1.0.0-ballot), and a coding from this value set is required) (codes = http://loinc.org#718-7)"
+          },
+          "expression" : ["Procedure.code"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 9
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 24
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_18"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "The value provided ('718-7') is not in the value set 'ValueSet: LOINC Radiology Procedure/Orderable Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-loinc|1.0.0-ballot), and a code is recommended to come from this value set (error message = The System URI could not be determined for the code '718-7' in the ValueSet 'http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-loinc|1.0.0-ballot'; The provided code '#718-7' is not in the value set 'http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-loinc|1.0.0-ballot')"
+          },
+          "expression" : ["Procedure.code.coding[0].code"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Procedure"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Procedure"]
+        }]
+      }
+    },
+    {
+      "source" : "procedure-outside-valueset-additional-coding.json",
+      "description" : "A coding in the allowed ValueSet satisfies the required binding while an additional LOINC coding outside it is permitted.",
+      "valid" : true,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 14
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 24
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_18"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "The value provided ('718-7') is not in the value set 'ValueSet: LOINC Radiology Procedure/Orderable Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-loinc|1.0.0-ballot), and a code is recommended to come from this value set (error message = The System URI could not be determined for the code '718-7' in the ValueSet 'http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-loinc|1.0.0-ballot'; The provided code '#718-7' is not in the value set 'http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-loinc|1.0.0-ballot')"
+          },
+          "expression" : ["Procedure.code.coding[1].code"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Procedure"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Procedure"]
+        }]
+      }
+    },
+    {
+      "source" : "procedure-no-coded-value.json",
+      "description" : "A Procedure without a coding from the allowed SNOMED CT or LOINC ValueSets is invalid.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 5
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_Code_ValueSet"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "No code provided, and a code is required from the value set 'ValueSet: Allowed Imaging Procedure Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-allowed|1.0.0-ballot)"
+          },
+          "expression" : ["Procedure.code"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 5
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Validation_VAL_Profile_Minimum"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "structure",
+          "details" : {
+            "text" : "Procedure.code.coding: minimum required = 1, but only found 0 (from http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot)"
+          },
+          "expression" : ["Procedure.code"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Procedure"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Procedure"]
+        }]
+      }
+    },
+    {
+      "source" : "procedure-unknown-loinc.json",
+      "description" : "A Procedure with a qualifying generic SNOMED CT code and an invented LOINC code is invalid.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 5
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_1_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Allowed Imaging Procedure Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-allowed|1.0.0-ballot), and a coding from this value set is required) (codes = http://snomed.info/sct#363679005, http://loinc.org#99999999-9)"
+          },
+          "expression" : ["Procedure.code"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 5
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Unknown_Code_in_Version"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "Unknown code '99999999-9' in the CodeSystem 'http://loinc.org' version '2.83'"
+          },
+          "expression" : ["Procedure.code.coding[1].code"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 14
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 29
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_18"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "The value provided ('99999999-9') is not in the value set 'ValueSet: LOINC Radiology Procedure/Orderable Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-loinc|1.0.0-ballot), and a code is recommended to come from this value set (error message = The System URI could not be determined for the code '99999999-9' in the ValueSet 'http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-loinc|1.0.0-ballot'; The provided code '#99999999-9' is not in the value set 'http://hl7.eu/fhir/imaging-r5/ValueSet/im-procedure-type-loinc|1.0.0-ballot')"
+          },
+          "expression" : ["Procedure.code.coding[1].code"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Procedure"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Procedure"]
+        }]
+      }
+    }]
+  },
+  {
+    "url" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging",
+    "tests" : [{
+      "source" : "imaging-request-matching-placer-identifiers.json",
+      "description" : "A direct PLAC identifier and matching identifier-only basedOn reference are valid.",
+      "valid" : true,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ProcedureEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["ServiceRequest"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["ServiceRequest"]
+        }]
+      }
+    },
+    {
+      "source" : "imaging-request-single-order.json",
+      "description" : "A single request representing both roles does not need a basedOn reference.",
+      "valid" : true,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["ServiceRequest"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["ServiceRequest"]
+        }]
+      }
+    },
+    {
+      "source" : "imaging-request-placer-reference-wrong-type.json",
+      "description" : "An identifier-only basedOn reference cannot use a FILL identifier.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 8
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 146
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "TYPE_CHECKS_PATTERN_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "value",
+          "details" : {
+            "text" : "The pattern [system http://terminology.hl7.org/CodeSystem/v2-0203, code PLAC, and display 'null'] defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot not found. Issues: [ValidationMessage[level=ERROR,type=VALUE,location=ServiceRequest.basedOn[0].identifier.type.coding.code,message=Value is 'FILL' but is fixed to 'PLAC' in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot#ServiceRequest.basedOn.identifier]]"
+          },
+          "expression" : ["ServiceRequest.basedOn[0].identifier.type"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["ServiceRequest"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["ServiceRequest"]
+        }]
+      }
+    },
+    {
+      "source" : "imaging-request-placer-reference-no-system.json",
+      "description" : "An identifier-only basedOn reference requires an identifier system.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 8
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 160
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Validation_VAL_Profile_Minimum"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "structure",
+          "details" : {
+            "text" : "ServiceRequest.basedOn.identifier.system: minimum required = 1, but only found 0 (from http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot)"
+          },
+          "expression" : ["ServiceRequest.basedOn[0].identifier"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["ServiceRequest"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["ServiceRequest"]
+        }]
+      }
+    }]
+  },
+  {
+    "url" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging",
+    "tests" : [{
+      "source" : "composition-order-typed-identifiers.json",
+      "description" : "One PLAC and one ACSN identifier-only Order reference are permitted.",
+      "valid" : true,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 6
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 70
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_3_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Radiology Report Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/ImagingReportTypesEuVSEuImaging|1.0.0-ballot), and a coding is recommended to come from this value set (codes = http://loinc.org#18748-4)"
+          },
+          "expression" : ["Composition.type"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 10
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 108
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.author[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 14
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 190
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 15
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 194
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[1]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 206
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "not-found",
+          "details" : {
+            "text" : "A definition for CodeSystem 'http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api' could not be found, so the code cannot be validated"
+          },
+          "expression" : ["Composition.category[1].coding[0].system"]
+        }]
+      }
+    },
+    {
+      "source" : "composition-order-mixed-valid.json",
+      "description" : "A resolved Placer Order and an identifier-only Imaging Service Request are permitted.",
+      "valid" : true,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 16
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 70
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_3_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Radiology Report Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/ImagingReportTypesEuVSEuImaging|1.0.0-ballot), and a coding is recommended to come from this value set (codes = http://loinc.org#18748-4)"
+          },
+          "expression" : ["Composition.type"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 20
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 108
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.author[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST_META"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.org/fhir/StructureDefinition/ServiceRequest|5.0.0"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot (per meta)"
+          },
+          "expression" : ["Composition.contained[0]/*ServiceRequest/placer*/"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.org/fhir/StructureDefinition/ServiceRequest|5.0.0"
+          },
+          "expression" : ["Composition.contained[0]/*ServiceRequest/placer*/"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 25
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 194
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[1]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 17
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 206
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "not-found",
+          "details" : {
+            "text" : "A definition for CodeSystem 'http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api' could not be found, so the code cannot be validated"
+          },
+          "expression" : ["Composition.category[1].coding[0].system"]
+        }]
+      }
+    },
+    {
+      "source" : "composition-order-mixed-duplicate-placer.json",
+      "description" : "A resolved and an identifier-only Placer Order exceed the per-type limit.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 23
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging#eu-imaging-order-placer-count"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: eu-imaging-order-placer-count: 'The Order section SHALL reference at most one Placer Order. (entry.where((resolve().ofType(ServiceRequest).exists() and resolve().ofType(ServiceRequest).identifier.where(type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists()).empty()) or (resolve().ofType(ServiceRequest).empty() and identifier.type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'PLAC').exists())).count() <= 1)' (defined in http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging)"
+          },
+          "expression" : ["Composition.section[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 16
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 70
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_3_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Radiology Report Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/ImagingReportTypesEuVSEuImaging|1.0.0-ballot), and a coding is recommended to come from this value set (codes = http://loinc.org#18748-4)"
+          },
+          "expression" : ["Composition.type"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 20
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 108
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.author[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST_META"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.org/fhir/StructureDefinition/ServiceRequest|5.0.0"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot (per meta)"
+          },
+          "expression" : ["Composition.contained[0]/*ServiceRequest/placer*/"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.org/fhir/StructureDefinition/ServiceRequest|5.0.0"
+          },
+          "expression" : ["Composition.contained[0]/*ServiceRequest/placer*/"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 25
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 190
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[1]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 17
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 206
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "not-found",
+          "details" : {
+            "text" : "A definition for CodeSystem 'http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api' could not be found, so the code cannot be validated"
+          },
+          "expression" : ["Composition.category[1].coding[0].system"]
+        }]
+      }
+    },
+    {
+      "source" : "composition-order-mixed-duplicate-imaging.json",
+      "description" : "A resolved and an identifier-only Imaging Service Request exceed the per-type limit.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 24
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging#eu-imaging-order-imaging-count"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: eu-imaging-order-imaging-count: 'The Order section SHALL reference at most one Imaging Service Request. (entry.where((resolve().ofType(ServiceRequest).identifier.where(type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists()).exists()) or (resolve().ofType(ServiceRequest).empty() and identifier.type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists())).count() <= 1)' (defined in http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging)"
+          },
+          "expression" : ["Composition.section[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 17
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 70
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_3_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Radiology Report Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/ImagingReportTypesEuVSEuImaging|1.0.0-ballot), and a coding is recommended to come from this value set (codes = http://loinc.org#18748-4)"
+          },
+          "expression" : ["Composition.type"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ServiceRequestPlacerOrderEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 21
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 108
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.author[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST_META"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.org/fhir/StructureDefinition/ServiceRequest|5.0.0"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot (per meta)"
+          },
+          "expression" : ["Composition.contained[0]/*ServiceRequest/imaging*/"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 4
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.org/fhir/StructureDefinition/ServiceRequest|5.0.0"
+          },
+          "expression" : ["Composition.contained[0]/*ServiceRequest/imaging*/"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 26
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 194
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[1]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 18
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 206
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "not-found",
+          "details" : {
+            "text" : "A definition for CodeSystem 'http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api' could not be found, so the code cannot be validated"
+          },
+          "expression" : ["Composition.category[1].coding[0].system"]
+        }]
+      }
+    },
+    {
+      "source" : "composition-order-duplicate-placer.json",
+      "description" : "Two identifier-only Placer Order references are invalid.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 13
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging#eu-imaging-order-placer-count"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: eu-imaging-order-placer-count: 'The Order section SHALL reference at most one Placer Order. (entry.where((resolve().ofType(ServiceRequest).exists() and resolve().ofType(ServiceRequest).identifier.where(type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists()).empty()) or (resolve().ofType(ServiceRequest).empty() and identifier.type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'PLAC').exists())).count() <= 1)' (defined in http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging)"
+          },
+          "expression" : ["Composition.section[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 6
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 70
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_3_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Radiology Report Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/ImagingReportTypesEuVSEuImaging|1.0.0-ballot), and a coding is recommended to come from this value set (codes = http://loinc.org#18748-4)"
+          },
+          "expression" : ["Composition.type"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/ImagingServiceRequestEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 10
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 108
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.author[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 14
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 190
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 15
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 190
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[1]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 206
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "not-found",
+          "details" : {
+            "text" : "A definition for CodeSystem 'http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api' could not be found, so the code cannot be validated"
+          },
+          "expression" : ["Composition.category[1].coding[0].system"]
+        }]
+      }
+    },
+    {
+      "source" : "composition-order-duplicate-imaging.json",
+      "description" : "Two identifier-only Imaging Service Request references are invalid.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 13
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging#eu-imaging-order-imaging-count"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: eu-imaging-order-imaging-count: 'The Order section SHALL reference at most one Imaging Service Request. (entry.where((resolve().ofType(ServiceRequest).identifier.where(type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists()).exists()) or (resolve().ofType(ServiceRequest).empty() and identifier.type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and code = 'ACSN').exists())).count() <= 1)' (defined in http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging)"
+          },
+          "expression" : ["Composition.section[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 6
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 70
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_3_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Radiology Report Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/ImagingReportTypesEuVSEuImaging|1.0.0-ballot), and a coding is recommended to come from this value set (codes = http://loinc.org#18748-4)"
+          },
+          "expression" : ["Composition.type"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 10
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 108
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.author[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 14
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 194
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 15
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 194
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[1]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 206
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "not-found",
+          "details" : {
+            "text" : "A definition for CodeSystem 'http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api' could not be found, so the code cannot be validated"
+          },
+          "expression" : ["Composition.category[1].coding[0].system"]
+        }]
+      }
+    },
+    {
+      "source" : "composition-order-untyped-identifier.json",
+      "description" : "An identifier-only Order reference without PLAC or ACSN type is invalid.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 13
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging#eu-imaging-order-id-type"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: eu-imaging-order-id-type: 'An identifier-only Order reference SHALL identify a Placer Order (PLAC) or Imaging Service Request (ACSN). (entry.where(reference.empty()).all(identifier.type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and (code = 'PLAC' or code = 'ACSN')).count() = 1))' (defined in http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging)"
+          },
+          "expression" : ["Composition.section[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 6
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 70
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_3_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Radiology Report Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/ImagingReportTypesEuVSEuImaging|1.0.0-ballot), and a coding is recommended to come from this value set (codes = http://loinc.org#18748-4)"
+          },
+          "expression" : ["Composition.type"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 10
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 108
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.author[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 14
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 97
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 206
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "not-found",
+          "details" : {
+            "text" : "A definition for CodeSystem 'http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api' could not be found, so the code cannot be validated"
+          },
+          "expression" : ["Composition.category[1].coding[0].system"]
+        }]
+      }
+    },
+    {
+      "source" : "composition-order-wrong-identifier-type.json",
+      "description" : "An identifier-only Order reference with a FILL type is invalid.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 13
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging#eu-imaging-order-id-type"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: eu-imaging-order-id-type: 'An identifier-only Order reference SHALL identify a Placer Order (PLAC) or Imaging Service Request (ACSN). (entry.where(reference.empty()).all(identifier.type.coding.where(system = 'http://terminology.hl7.org/CodeSystem/v2-0203' and (code = 'PLAC' or code = 'ACSN')).count() = 1))' (defined in http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging)"
+          },
+          "expression" : ["Composition.section[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 6
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 70
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_3_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Radiology Report Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/ImagingReportTypesEuVSEuImaging|1.0.0-ballot), and a coding is recommended to come from this value set (codes = http://loinc.org#18748-4)"
+          },
+          "expression" : ["Composition.type"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 10
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 108
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.author[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 14
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 190
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 206
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "not-found",
+          "details" : {
+            "text" : "A definition for CodeSystem 'http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api' could not be found, so the code cannot be validated"
+          },
+          "expression" : ["Composition.category[1].coding[0].system"]
+        }]
+      }
+    },
+    {
+      "source" : "composition-order-inaccessible-reference.json",
+      "description" : "An inaccessible literal Order reference cannot be validated against a profile.",
+      "valid" : false,
+      "outcome" : {
+        "resourceType" : "OperationOutcome",
+        "issue" : [{
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 14
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 51
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Reference_REF_CantResolve"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "error",
+          "code" : "structure",
+          "details" : {
+            "text" : "Unable to resolve resource with reference 'ServiceRequest/not-available'"
+          },
+          "expression" : ["Composition.section[0].entry[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 6
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 70
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Terminology_TX_NoValid_3_CC"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "code-invalid",
+          "details" : {
+            "text" : "None of the codings provided are in the value set 'ValueSet: Radiology Report Types' (http://hl7.eu/fhir/imaging-r5/ValueSet/ImagingReportTypesEuVSEuImaging|1.0.0-ballot), and a coding is recommended to come from this value set (codes = http://loinc.org#18748-4)"
+          },
+          "expression" : ["Composition.type"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "VALIDATION_VAL_PROFILE_SIGNPOST"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "Validate resource against profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 10
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 108
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.author[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 14
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 51
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "Details_for__matching_against_Profile_"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "information",
+          "code" : "informational",
+          "details" : {
+            "text" : "This element does not match any known slice defined in the profile http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot (this may not be a problem, but you should check that it's not intended to match a slice)"
+          },
+          "expression" : ["Composition.section[0].entry[0]"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 1
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 2
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "InstanceValidator"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+            "valueCode" : "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "invariant",
+          "details" : {
+            "text" : "Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)"
+          },
+          "expression" : ["Composition"]
+        },
+        {
+          "extension" : [{
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+            "valueInteger" : 7
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+            "valueInteger" : 206
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+            "valueString" : "TerminologyEngine"
+          },
+          {
+            "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+            "valueString" : "http://hl7.eu/fhir/imaging-r5/StructureDefinition/CompositionEuImaging|1.0.0-ballot"
+          }],
+          "severity" : "warning",
+          "code" : "not-found",
+          "details" : {
+            "text" : "A definition for CodeSystem 'http://hl7.eu/fhir/health-data-api/CodeSystem/document-priority-category-eu-api' could not be found, so the code cannot be validated"
+          },
+          "expression" : ["Composition.category[1].coding[0].system"]
+        }]
+      }
+    }]
+  }]
+}
